@@ -1,0 +1,36 @@
+id: "data.01"
+name: "Tensor Basics"
+module: "data"
+difficulty: "beginner"
+description: |
+  创建不同初始化和类型的张量。这是 PyTorch 的基础，掌握张量创建是所有后续学习的前提。
+
+  任务：
+  1. 用 torch.zeros 创建一个 shape 为 (3, 4) 的张量
+  2. 用 torch.ones 创建一个 shape 为 (2, 5) 的张量
+  3. 用 torch.randn 创建一个 shape 为 (4, 4) 的张量
+  4. 用 torch.tensor 从一个 Python list 创建张量
+  5. 用 torch.arange 创建一个从 0 到 9 的一维张量
+
+  所有张量需要分别命名为: zeros_tensor, ones_tensor, randn_tensor, list_tensor, arange_tensor
+prerequisites: []
+hints:
+  1: "思考如何用 torch.zeros(), torch.ones(), torch.randn() 创建指定 shape 的张量"
+  2: "torch.tensor() 可以从 Python 列表直接创建，torch.arange() 类似 range() 但返回张量"
+  3: |
+    import torch
+
+    zeros_tensor = torch.zeros(3, 4)
+    ones_tensor = torch.ones(2, 5)
+    randn_tensor = torch.randn(4, 4)
+    list_tensor = torch.tensor([[1, 2], [3, 4]])
+    arange_tensor = torch.arange(10)
+benchmark:
+  zeros_tensor: [3, 4]
+  ones_tensor: [2, 5]
+  randn_tensor: [4, 4]
+  list_tensor: [2, 2]
+  arange_tensor: 10
+required_imports: ["torch"]
+forbidden_imports: []
+expected_outputs: null

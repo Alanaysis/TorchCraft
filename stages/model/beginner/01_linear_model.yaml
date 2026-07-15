@@ -1,0 +1,38 @@
+id: "model.01"
+name: "Define a Linear Model"
+module: "model"
+difficulty: "beginner"
+description: |
+  使用 nn.Linear 定义一个简单的全连接层。这是构建神经网络的第一步。
+
+  任务：
+  1. 导入 torch.nn
+  2. 定义一个 Linear 层，输入维度 784，输出维度 10，命名为 fc
+  3. 定义一个 ReLU 激活函数，命名为 relu
+  4. 创建一个 forward 函数，接收输入 x，先经过 fc，再经过 relu
+  5. 用随机输入 (32, 784) 测试 forward，验证输出 shape 为 (32, 10)
+
+  提示：forward 函数可以是一个独立的函数，也可以封装在 nn.Module 中
+prerequisites: []
+hints:
+  1: "nn.Linear(in_features, out_features) 定义全连接层，nn.ReLU() 定义激活函数"
+  2: "forward 函数接收输入，依次应用 fc 和 relu"
+  3: |
+    import torch
+    import torch.nn as nn
+
+    fc = nn.Linear(784, 10)
+    relu = nn.ReLU()
+
+    def forward(x):
+        x = fc(x)
+        x = relu(x)
+        return x
+
+    x = torch.randn(32, 784)
+    output = forward(x)
+benchmark:
+  output_shape: [32, 10]
+required_imports: ["torch", "torch.nn"]
+forbidden_imports: []
+expected_outputs: null

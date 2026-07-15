@@ -1,0 +1,35 @@
+id: "data.04"
+name: "Indexing and Slicing"
+module: "data"
+difficulty: "beginner"
+description: |
+  学习张量的索引和切片操作。这是数据预处理和特征提取的基础。
+
+  任务：
+  1. 创建一个 shape 为 (5, 5) 的张量 mat
+  2. 提取 mat 的第一行，命名为 first_row
+  3. 提取 mat 的最后一列，命名为 last_col
+  4. 提取 mat 的前两行前两列的子矩阵，命名为 submatrix
+  5. 提取 mat 中所有大于 0.5 的元素，命名为 filtered
+
+  验证输出 shape 和筛选结果
+prerequisites: ["data.03"]
+hints:
+  1: "PyTorch 的索引语法类似 NumPy: mat[0] 取第一行, mat[:, -1] 取最后一列"
+  2: "布尔索引: mat[mat > 0.5] 返回所有满足条件的元素"
+  3: |
+    import torch
+
+    mat = torch.randn(5, 5)
+    first_row = mat[0]
+    last_col = mat[:, -1]
+    submatrix = mat[:2, :2]
+    filtered = mat[mat > 0.5]
+benchmark:
+  first_row_shape: [5]
+  last_col_shape: [5]
+  submatrix_shape: [2, 2]
+  filtered_len_gt: 0
+required_imports: ["torch"]
+forbidden_imports: []
+expected_outputs: null

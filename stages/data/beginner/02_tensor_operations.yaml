@@ -1,0 +1,40 @@
+id: "data.02"
+name: "Tensor Operations"
+module: "data"
+difficulty: "beginner"
+description: |
+  对张量进行基本数学运算。理解张量的加减乘除、逐元素运算和矩阵乘法。
+
+  任务：
+  1. 创建两个 shape 为 (3, 3) 的随机张量 a 和 b
+  2. 计算 a + b（逐元素加法），命名为 add_result
+  3. 计算 a * b（逐元素乘法），命名为 mul_result
+  4. 计算 a @ b（矩阵乘法），命名为 matmul_result
+  5. 计算 a 的转置，命名为 transposed
+
+  验证：
+  - add_result 和 mul_result 的 shape 应为 (3, 3)
+  - matmul_result 的 shape 应为 (3, 3)
+  - transposed 的 shape 应为 (3, 3)
+prerequisites: ["data.01"]
+hints:
+  1: "张量的加法用 + 或 torch.add()，乘法分逐元素 (*) 和矩阵 (@)"
+  2: "矩阵乘法可以用 @ 运算符或 torch.mm()，转置可以用 .t() 或 torch.transpose()"
+  3: |
+    import torch
+
+    a = torch.randn(3, 3)
+    b = torch.randn(3, 3)
+
+    add_result = a + b
+    mul_result = a * b
+    matmul_result = a @ b
+    transposed = a.t()
+benchmark:
+  add_result: [3, 3]
+  mul_result: [3, 3]
+  matmul_result: [3, 3]
+  transposed: [3, 3]
+required_imports: ["torch"]
+forbidden_imports: []
+expected_outputs: null

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torchcraft"
+version = "0.1.0"
+description = "PyTorch learning platform with stage-based progression"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "typer>=0.9",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "pytest",
+    "mypy",
+]
+
+[project.scripts]
+torchcraft = "torchcraft.cli.main:app"
+
+[tool.setuptools.packages.find]
+include = ["torchcraft*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
